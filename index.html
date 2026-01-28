@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vishvas Khandala - Android App Developer | Kotlin | Jetpack Compose | MVVM Architecture">
+    <meta name="keywords" content="Android Developer, Kotlin, Jetpack Compose, MVVM, Firebase, Portfolio">
+    <title>Vishvas Khandala - Android Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .contact-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        /* Section */
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        /* About */
+        .about-content {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        /* Experience & Education */
+        .experience-item, .education-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .experience-item:last-child, .education-item:last-child {
+            border-bottom: none;
+        }
+        
+        .experience-item h3, .education-item h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .company, .institution {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .duration {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        
+        .experience-item ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .experience-item li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .skill-category {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .skill-category h3 {
+            color: #667eea;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+        }
+        
+        .skill-category li {
+            padding: 5px 0;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        .skill-category li:before {
+            content: "▸ ";
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .project-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .project-card h3 {
+            color: #333;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        .project-card ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .project-card li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .project-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .project-links a {
+            padding: 8px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .project-links a:hover {
+            background: #764ba2;
+        }
+        
+        /* GitHub Section */
+        .github-info {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .github-info p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .github-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #24292e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .github-link:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>VISHVAS KHANDALA</h1>
+        <p>Android App Developer | Kotlin | Jetpack Compose | MVVM</p>
+        <p>📍 Nadiad, Gujarat, India</p>
+        
+        <div class="contact-links">
+            <a href="mailto:vishvaskhandala@gmail.com">📧 Email</a>
+            <a href="tel:9998630776">📱 999-863-0776</a>
+            <a href="https://www.linkedin.com/in/vishvaskhandala-364b9530a" target="_blank">💼 LinkedIn</a>
+            <a href="https://github.com/Vishvaskhandala" target="_blank">💻 GitHub</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- About Section -->
+        <section class="section">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Android App Developer with hands-on experience in Kotlin and Jetpack Compose, specializing in scalable apps, MVVM architecture, REST APIs, and Firebase. Currently pursuing B.E. in Computer Engineering at Gujarat Technological University.</p>
+                <p style="margin-top: 15px;">Passionate about building clean, scalable apps and continuously improving technical skills. Actively seeking Android developer opportunities to contribute to innovative projects.</p>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="section">
+            <h2>Work Experience</h2>
+            
+            <div class="experience-item">
+                <h3>Android App Developer Intern</h3>
+                <div class="company">Tmedia Business Solutions Pvt. Ltd.</div>
+                <div class="duration">July 2025 - Present | Ahmedabad</div>
+                <ul>
+                    <li>Developed and maintained Android applications using Kotlin and Jetpack Compose, improving code maintainability by 40%</li>
+                    <li>Implemented MVVM architecture to enhance app scalability and reduce bug occurrence</li>
+                    <li>Integrated REST APIs and Firebase Realtime Database for seamless real-time data synchronization</li>
+                    <li>Utilized Hilt for dependency injection, improving code modularity and testability</li>
+                    <li>Optimized UI/UX, state management, and app performance, reducing load times by 25%</li>
+                    <li>Debugged complex issues using Android Studio Profiler, enhancing app stability</li>
+                    <li>Collaborated in Agile sprints, delivering features on schedule with production-ready code</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <h3>Web Developer Intern</h3>
+                <div class="company">Prefetto Solutions</div>
+                <div class="duration">June 2024 - August 2024</div>
+                <ul>
+                    <li>Built a Multi-Doctor Appointment Website using PHP, HTML, CSS, and JavaScript, handling 100+ daily bookings</li>
+                    <li>Implemented role-based authentication and dashboards for admins, doctors, and patients</li>
+                    <li>Developed appointment scheduling, user management, and feedback modules with MySQL database</li>
+                    <li>Enhanced website UI/UX and optimized backend functionality, improving page load speed by 30%</li>
+                    <li>Collaborated with senior developers to understand real-world project workflows and best practices</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="section">
+            <h2>Education</h2>
+            
+            <div class="education-item">
+                <h3>Bachelor of Engineering (B.E.) - Computer Engineering</h3>
+                <div class="institution">Merchant Engineering College</div>
+                <div class="duration">Gujarat Technological University (GTU) | Expected Graduation: 2028</div>
+            </div>
+            
+            <div class="education-item">
+                <h3>Diploma in Computer Engineering</h3>
+                <div class="institution">C.U. Shah Polytechnic, Surendranagar</div>
+                <div class="duration">Passed: 2025 | CGPA: 8.57</div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Android Development</h3>
+                    <ul>
+                        <li>Kotlin & Java</li>
+                        <li>Jetpack Compose</li>
+                        <li>Android SDK</li>
+                        <li>MVVM Architecture</li>
+                        <li>Room Database</li>
+                        <li>Live Data & View Model</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Tools & Frameworks</h3>
+                    <ul>
+                        <li>Android Studio</li>
+                        <li>Git & GitHub</li>
+                        <li>Hilt & Dagger</li>
+                        <li>Material Design</li>
+                        <li>REST APIs</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Backend & Database</h3>
+                    <ul>
+                        <li>Firebase (Auth, Realtime DB, Firestore)</li>
+                        <li>MySQL</li>
+                        <li>Room Database</li>
+                        <li>PHP</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Web Technologies</h3>
+                    <ul>
+                        <li>HTML & CSS</li>
+                        <li>JavaScript</li>
+                        <li>PHP</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Android Notes Application</h3>
+                    <ul>
+                        <li>Developed feature-rich note-taking app with full CRUD operations and advanced search functionality</li>
+                        <li>Implemented category-based organization with color-coded UI for intuitive user experience</li>
+                        <li>Utilized Room Database for local persistence and Live Data for reactive UI updates</li>
+                        <li>Applied Material Design principles for modern, responsive interface</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/Vishvaskhandala" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Multi-Doctor Appointment Website</h3>
+                    <ul>
+                        <li>Built comprehensive appointment booking system for doctors and patients</li>
+                        <li>Implemented secure authentication, scheduling, and feedback management systems</li>
+                        <li>Designed responsive UI with optimized backend for smooth user experience</li>
+                        <li>Handles 100+ daily bookings with MySQL database integration</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/Vishvaskhandala" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Funngro Website Revamp</h3>
+                    <ul>
+                        <li>Created modern, responsive 2-page website with SEO optimization</li>
+                        <li>Implemented mobile-first design approach</li>
+                        <li>Built clean UI with smooth animations and transitions</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://lustrous-crostata-f806a8.netlify.app" target="_blank">Live Demo</a>
+                        <a href="https://github.com/Vishvaskhandala/Funngro" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="github-info">
+                <p>💡 <strong>More projects available on my GitHub profile</strong></p>
+                <a href="https://github.com/Vishvaskhandala" target="_blank" class="github-link">
+                    Visit My GitHub Profile
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Vishvas Khandala. All rights reserved.</p>
+        <p>Let's build something amazing together! 🚀</p>
+    </footer>
+</body>
+</html>
